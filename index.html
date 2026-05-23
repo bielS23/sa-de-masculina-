@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conteúdo para Saúde Masculina</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b1a26;
+    --teal: #1a9e7e;
+    --teal-glow: rgba(26,158,126,0.15);
+    --cream: #f5f2ed;
+    --text: #e8e2d9;
+    --muted: rgba(232,226,217,0.55);
+    --border: rgba(232,226,217,0.12);
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 48px 24px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* background subtle grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,158,126,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,158,126,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* glow behind card */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(26,158,126,0.09) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 0.5px solid rgba(26,158,126,0.35);
+    border-radius: 20px;
+    padding: 5px 14px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(28px, 6vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .offer-box {
+    background: rgba(26,158,126,0.08);
+    border: 0.5px solid rgba(26,158,126,0.25);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    text-align: left;
+    animation: fadeUp 0.7s 0.25s ease both;
+  }
+
+  .offer-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+
+  .offer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .offer-item::before {
+    content: '→';
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input::placeholder { color: rgba(232,226,217,0.3); }
+
+  input:focus {
+    border-color: rgba(26,158,126,0.5);
+    background: rgba(26,158,126,0.05);
+  }
+
+  .btn {
+    width: 100%;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    animation: fadeUp 0.7s 0.35s ease both;
+    letter-spacing: 0.01em;
+  }
+
+  .btn:hover  { background: #22c49e; }
+  .btn:active { transform: scale(0.98); }
+
+  .disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+    line-height: 1.5;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 28px 0;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .social-proof {
+    font-size: 13px;
+    color: var(--muted);
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .social-proof strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .niches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 12px;
+    animation: fadeUp 0.7s 0.55s ease both;
+  }
+
+  .niche-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* success state */
+  .success {
+    display: none;
+    text-align: center;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .success-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(26,158,126,0.15);
+    border: 0.5px solid rgba(26,158,126,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+  }
+
+  .success h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .success p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 36px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- FORM STATE -->
+  <div id="form-state">
+
+    <div class="badge">Para clínicas de saúde masculina</div>
+
+    <h1>Seu próximo paciente <em>já está</em> buscando no Google.</h1>
+
+    <p class="sub">Receba um artigo SEO gratuito, escrito especificamente para a sua clínica e especialidade — sem compromisso.</p>
+
+    <div class="offer-box">
+      <div class="offer-label">O que você recebe</div>
+      <div class="offer-item">Artigo de 1.200+ palavras otimizado para SEO</div>
+      <div class="offer-item">Palavras-chave do seu nicho pesquisadas</div>
+      <div class="offer-item">Pronto para publicar no seu site</div>
+      <div class="offer-item">Entregue em até 48 horas</div>
+    </div>
+
+    <div class="form-group">
+      <input type="text"  id="nome"  placeholder="Seu nome ou da clínica" autocomplete="name" />
+      <input type="email" id="email" placeholder="Seu melhor e-mail" autocomplete="email" />
+    </div>
+
+    <button class="btn" onclick="handleSubmit()">Quero meu artigo gratuito →</button>
+
+    <p class="disclaimer">100% gratuito. Sem compromisso. Você aprova antes de qualquer coisa.</p>
+
+    <hr class="divider">
+
+    <p class="social-proof">Conteúdo especializado para <strong>clínicas de saúde masculina</strong></p>
+
+    <div class="niches">
+      <span class="niche-tag">TRT</span>
+      <span class="niche-tag">Urologia</span>
+      <span class="niche-tag">Queda capilar</span>
+      <span class="niche-tag">Medicina esportiva</span>
+      <span class="niche-tag">Saúde mental masculina</span>
+    </div>
+
+  </div>
+
+  <!-- SUCCESS STATE -->
+  <div class="success" id="success-state">
+    <div class="success-icon">✓</div>
+    <h2>Recebido com sucesso!</h2>
+    <p>Obrigado! Entrarei em contato em até <strong style="color:var(--teal)">48 horas</strong> com o seu artigo personalizado.<br><br>Fique de olho no e-mail — inclusive na caixa de spam.</p>
+  </div>
+
+</div>
+
+<script>
+function handleSubmit() {
+  const nome  = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  if (!nome) {
+    document.getElementById('nome').focus();
+    document.getElementById('nome').style.borderColor = 'rgba(216,90,48,0.6)';
+    return;
+  }
+  if (!email || !email.includes('@')) {
+    document.getElementById('email').focus();
+    document.getElementById('email').style.borderColor = 'rgba(216,90,48,0.6)';
+    return;
+  }
+
+  // Monta o link de email com os dados preenchidos
+  const assunto = encodeURIComponent('Quero meu artigo gratuito — ' + nome);
+  const corpo   = encodeURIComponent(
+    'Olá!\n\nMe chamo ' + nome + ' e gostaria de receber o artigo SEO gratuito para minha clínica.\n\nMeu e-mail: ' + email + '\n\nAguardo o contato!'
+  );
+
+  window.location.href = 'mailto:seuemail@exemplo.com?subject=' + assunto + '&body=' + corpo;
+
+  // Mostra tela de sucesso após breve delay
+  setTimeout(() => {
+    document.getElementById('form-state').style.display  = 'none';
+    document.getElementById('success-state').style.display = 'block';
+  }, 600);
+}
+
+// Remove erro ao redigitar
+document.getElementById('nome').addEventListener('input',  function(){ this.style.borderColor = ''; });
+document.getElementById('email').addEventListener('input', function(){ this.style.borderColor = ''; });
+</script>
+
+</body>
+</html>
